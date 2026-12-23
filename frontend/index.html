@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151820"><meta name="description" content="Личный электронный лист персонажа для настольной ролевой игры D&D 5e.">
+<title>Лист персонажа • D&D</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="dice-logo" aria-hidden="true">◇</span><div><h1>Лист персонажа</h1><p>D&D 5e · Личная коллекция</p></div></div>
+<div class="toolbar"><label class="picker">Персонаж<select id="characters" aria-label="Персонаж"></select></label><button id="new">＋ Новый</button><button id="save" class="primary">Сохранить</button><button id="export">Экспорт</button><button id="import">Импорт</button><input id="file" type="file" accept=".json,application/json" hidden><button id="print">Печать</button></div></header>
+<main>
+<div class="status-line"><span id="status" role="status">Загрузка…</span><span>Данные сохраняются на сервере · SQLite</span></div>
+<div id="sheet"></div></main>
+<footer><p>Неофициальный помощник для настольной игры. Резервную копию персонажа можно скачать в формате JSON.</p></footer>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.mjs"></script></body></html>

@@ -1,0 +1,13 @@
+services:
+  dnd:
+    build: .
+    restart: unless-stopped
+    environment:
+      DND_USERNAME: ${DND_USERNAME:-player}
+      DND_PASSWORD: ${DND_PASSWORD:?Set DND_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8010:8000"
+    volumes:
+      - dnd-data:/data
+volumes:
+  dnd-data:
