@@ -35,7 +35,6 @@ export const skillBonus=(c,key)=>{const s=skills.find(x=>x[0]===key);return mod(
 export const passive=c=>10+skillBonus(c,'perception');
 export function damage(c,n){n=clamp(n,0,99999,0);const absorbed=Math.min(c.tempHp,n);c.tempHp-=absorbed;c.hp=Math.max(0,c.hp-(n-absorbed));}
 export function heal(c,n){c.hp=Math.min(c.hpMax,c.hp+clamp(n,0,99999,0))}
-export function roll(sides,bonus=0,random=Math.random){return Math.floor(random()*sides)+1+bonus}
 export function importCharacter(json){const obj=JSON.parse(json);const raw=obj?.character??obj;if(!raw||typeof raw!=='object'||Array.isArray(raw)||!('abilities' in raw))throw Error('Файл не похож на лист персонажа');return {...normalize(raw),id:uid()}}
 export function normalizeStore(raw) {
  if(!raw||!Array.isArray(raw.characters)||raw.characters.length===0)throw Error('Неверное хранилище');
