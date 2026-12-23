@@ -55,5 +55,59 @@ class TestAPI(unittest.TestCase):
         self.assertEqual(self.client.post('/api/characters', json=c, auth=self.auth).status_code,422)
         self.assertEqual(self.client.get('/api/characters', auth=self.auth).json(),[])
 
+    def test_no_auth_for_any_character_operation(self):
+        c = Character(id="unauth").model_dump()
+        for method, path, payload in (
+            ("GET", "/api/characters", None), ("GET", "/api/health", None),
+            ("GET", "/style.css", None), ("POST", "/api/characters", c),
+            ("PUT", "/api/characters/unauth", {"character":c,"revision":1}),
+            ("DELETE", "/api/characters/unauth?revision=1", None),
+        ):
+            with self.subTest(method=method,path=path):
+                response=self.client.request(method,path,json=payload)
+                self.assertEqual(response.status_code,401)
+                self.assertIn("Basic",response.headers["www-authenticate"])
+        self.assertEqual(self.client.get("/api/characters",auth=self.auth).json(),[])
+
+    def test_duplicate_id_and_mismatched_id(self):
+        c=Character(id="same",name="original").model_dump()
+        self.assertEqual(self.client.post("/api/characters",json=c,auth=self.auth).status_code,201)
+        c["name"]="replacement"
+        self.assertEqual(self.client.post("/api/characters",json=c,auth=self.auth).status_code,409)
+        self.assertEqual(self.client.put("/api/characters/wrong",json={"character":c,"revision":1},auth=self.auth).status_code,400)
+        self.assertEqual(self.client.get("/api/characters",auth=self.auth).json()[0]["character"]["name"],"original")
+
+    def test_two_characters_and_stale_revision(self):
+        for cid, name in (("first","First"),("second","Second")):
+            response=self.client.post("/api/characters",json=Character(id=cid,name=name).model_dump(),auth=self.auth)
+            self.assertEqual(response.status_code,201)
+        records=self.client.get("/api/characters",auth=self.auth).json()
+        updated=records[0]["character"].copy();updated["name"]="New"
+        self.assertEqual(self.client.put("/api/characters/first",json={"character":updated,"revision":1},auth=self.auth).status_code,200)
+        updated["name"]="Stale"
+        self.assertEqual(self.client.put("/api/characters/first",json={"character":updated,"revision":1},auth=self.auth).status_code,409)
+        self.assertEqual(self.client.get("/api/characters",auth=self.auth).json()[0]["character"]["name"],"New")
+        self.assertEqual(self.client.delete("/api/characters/second?revision=1",auth=self.auth).status_code,204)
+        self.assertEqual([x["character"]["id"] for x in self.client.get("/api/characters",auth=self.auth).json()],["first"])
+
+    def test_boundaries_and_unexpected_fields(self):
+        base=Character(id="test").model_dump()
+        for patch in ({"level":0},{"level":21},{"hpMax":-1},{"inspiration":2},{"successes":4},
+                      {"abilities":{**base["abilities"],"str":31}},
+                      {"saves":{**base["saves"],"str":2}},
+                      {"skills":{**base["skills"],"stealth":3}},
+                      {"unknown":"field"},{"gp":1000000},{"attacks":[{}]*51}):
+            with self.subTest(patch=list(patch)):
+                self.assertEqual(self.client.post("/api/characters",json={**base,**patch},auth=self.auth).status_code,422)
+        self.assertEqual(self.client.get("/api/characters",auth=self.auth).json(),[])
+
+    def test_protection_headers_and_private_files(self):
+        response=self.client.get("/",auth=self.auth)
+        self.assertEqual(response.headers["cache-control"],"no-store")
+        self.assertEqual(response.headers["x-frame-options"],"DENY")
+        self.assertIn("script-src 'self'",response.headers["content-security-policy"])
+        for path in ("/.env","/characters.db","/backend/main.py","/data/characters.db"):
+            self.assertEqual(self.client.get(path,auth=self.auth).status_code,404)
+
 if __name__ == '__main__':
     unittest.main()

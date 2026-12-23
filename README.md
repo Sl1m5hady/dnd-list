@@ -42,3 +42,19 @@ node --test tests/*.test.mjs
 ```
 
 Неофициальный проект, не связан с Wizards of the Coast.
+
+### Браузерные регрессии
+
+Дополнительные проверки реального Chromium с отдельной временной SQLite:
+размеры 320/390/768/1024/1600, длинные подписи, сохранение и перезагрузка,
+импорт/экспорт, переключение и конфликт параллельных правок.
+
+```bash
+pip install -r requirements-browser.txt
+python -m playwright install chromium
+python -m unittest discover -s tests -p 'browser_test.py'
+```
+
+С уже установленным Chromium/Chrome можно вместо загрузки указать
+`DND_BROWSER_EXECUTABLE=/path/to/browser`.
+Тесты не используют боевую базу или сетевой адрес VDS.

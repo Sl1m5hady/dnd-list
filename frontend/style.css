@@ -3,3 +3,36 @@
 @media(max-width:1010px){.top{align-items:flex-start;flex-direction:column}.paper-grid{grid-template-columns:minmax(278px,1fr) minmax(250px,1fr)}.right-column{grid-column:1/-1;grid-template-columns:1fr 1fr}.features{min-height:0}.identity{grid-template-columns:38% 1fr}.sheet-title{font-size:13px}}
 @media(max-width:650px){body{background:#f1f1f1}.top{padding:14px 10px 10px;gap:10px}.toolbar{width:100%;gap:5px}.picker{min-width:0;width:100%;max-width:none}.toolbar button{flex:1;font-size:13px;padding:7px 6px}main{padding:0 8px 20px}#sheet{padding:10px 8px}.status-line{flex-wrap:wrap;font-size:12px}.paper-grid,.right-column,.identity{grid-template-columns:minmax(0,1fr)}.identity{gap:8px;margin-bottom:12px}.right-column{grid-column:auto}.metadata{grid-template-columns:1fr 1fr;gap:8px}.stats-grid{grid-template-columns:83px minmax(0,1fr)}.training .row strong{font-size:13px}.row small{font-size:11px}.frame-label{font-size:11px}.attacks,.features{min-height:0}.language-frame textarea{min-height:100px}.character-name input{font-size:22px}.metric .field input,.metric output{font-size:24px}.metric .field>span{font-size:10px}}
 @media print{@page{size:A4;margin:8mm}body{background:#fff}.top,.status-line,footer,#toast,.dangerzone,.actions,#addAttack,.attack-row button{display:none!important}main,#sheet{margin:0;padding:0;box-shadow:none;border:0;max-width:none}.paper-grid{grid-template-columns:1.04fr 1fr .94fr;gap:6px}.identity{grid-template-columns:39% 1fr;margin-bottom:10px;gap:6px}.right-column{grid-column:auto;grid-template-columns:1fr}.stats-grid{grid-template-columns:52px minmax(0,1fr);gap:4px}.frame{border-width:1px;box-shadow:none;padding:5px}.ability{min-height:70px}.ability-mod{font-size:18px}.ability input{font-size:13px;width:33px}.ability-label,.band span,.frame-label,.field>span{font-size:8px}.row{grid-template-columns:12px 19px minmax(0,1fr);gap:2px;min-height:17px}.row strong,.row small,.row .bonus,.row .check{font-size:9px}.training .frame{padding:5px}.band output{min-width:23px;height:23px;font-size:12px}.metadata .field input{font-size:12px}.sheet-title{font-size:11px}.field textarea{font-size:10px}.metric{min-height:59px}.metric .field input,.metric output{font-size:18px}.metrics,.health-bottom{gap:4px}.features,.attacks,.equipment{min-height:0}.personality .notes-section{min-height:60px}.personality .notes-section textarea{min-height:34px}.features .notes-section{min-height:115px}.features textarea{min-height:100px}.language-frame textarea{min-height:82px}.equipment-body{grid-template-columns:51px 1fr;min-height:112px}.equipment-body textarea{min-height:100px}.coins .field{grid-template-columns:16px 1fr}.coins input{font-size:10px}.attack-head,.attack-row{grid-template-columns:1.1fr .65fr 1fr}.attack-head{font-size:7px}.attack-row input{font-size:9px}.left-column,.middle-column,.right-column{gap:6px}.combat-panel,.personality{padding:4px;gap:4px}.frame{break-inside:avoid}}
+
+/* Keep the two long single-word labels on one line at every breakpoint. */
+.stats-grid{grid-template-columns:112px minmax(0,1fr)}
+.class-level{grid-template-columns:minmax(0,1fr) 65px;min-width:0}
+.ability-label{white-space:nowrap;overflow-wrap:normal;font-size:10px}
+.metadata .field>span{overflow-wrap:normal}
+.class-level .field:last-child>span{white-space:nowrap}
+.row strong{min-width:0;overflow-wrap:break-word}
+.attack-head>span{min-width:0;overflow-wrap:normal}
+@media(max-width:650px){
+ .stats-grid{grid-template-columns:106px minmax(0,1fr)}
+ .ability-label{font-size:9.5px}
+ .class-level{grid-template-columns:minmax(0,1fr) 60px}
+ .toolbar button{min-width:0;white-space:normal}
+}
+@media(max-width:365px){
+ .stats-grid{grid-template-columns:96px minmax(0,1fr);gap:6px}
+ .abilities{padding-inline:3px}
+ .ability-label{font-size:9px}
+ .training .frame{padding-inline:5px}
+ .row{grid-template-columns:18px 27px minmax(0,1fr);gap:3px}
+ .row strong{font-size:12px}
+ .row small{font-size:10px}
+ .metadata{gap:8px 6px;padding-inline:8px}
+ .class-level{grid-template-columns:minmax(0,1fr) 56px;gap:4px}
+ .metadata .field>span{font-size:9px}
+}
+@media print{
+ .stats-grid{grid-template-columns:66px minmax(0,1fr)}
+ .ability-label{font-size:6.6px}
+ .class-level{grid-template-columns:minmax(0,1fr) 42px;gap:3px}
+ .metadata .field>span{font-size:8px}
+}
